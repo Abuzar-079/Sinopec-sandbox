@@ -1,0 +1,36 @@
+<apex:page standardController="Order" showHeader="false" sidebar="false" standardStylesheets="false" lightningStylesheets="true">
+    <apex:slds />
+    <style>
+        /* Force the body to be transparent so we don't see a white screen */
+        body { 
+            background-color: transparent !important; 
+            margin: 0; 
+            padding: 0; 
+        }
+        #lightningHost {
+            height: 100%;
+        }
+    </style>
+
+    <div id="lightningHost"></div>
+
+    <script src="/lightning/lightning.out.js"></script>
+    <script>
+        $Lightning.use("c:OrderApp", function() {
+            $Lightning.createComponent(
+                "c:orderAddProductsAction",
+                { recordId: "{!$CurrentPage.parameters.id}" },
+                "lightningHost",
+                function(cmp) {
+                    console.log("LWC Loaded");
+                }
+            );
+        });
+
+        // Listen for a custom event from LWC to close the page
+        document.addEventListener("closerecordpage", function(event){
+            // Navigate back to the record immediately
+            sforce.one.navigateToSObject("{!$CurrentPage.parameters.id}");
+        });
+    </script>
+</apex:page>

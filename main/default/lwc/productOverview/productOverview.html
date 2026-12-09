@@ -1,0 +1,257 @@
+<template>
+    <div class="slds-card enterprise-card">
+
+        <!-- ================================================= -->
+        <!-- HEADER -->
+        <!-- ================================================= -->
+        <div class="header-strip">
+            <h2 class="title">Product Overview</h2>
+            <span class="subtitle">Inventory balance & incoming supply</span>
+        </div>
+
+        <template if:true={isLoading}>
+            <div class="loading-box">
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:true={error}>
+            <div class="error-strip">
+                <lightning-icon icon-name="utility:error" size="x-small" variant="error"></lightning-icon>
+                <span>{error}</span>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+            <template if:true={hasProduct}>
+
+                <!-- ================================================= -->
+                <!-- PRODUCT HERO SECTION -->
+                <!-- ================================================= -->
+                <div class="product-banner">
+                    <div class="product-summary">
+                        <!-- Image Box: Explicitly handles 300x300 native source -->
+                        <div class="image-box">
+                            <template if:true={previewImageUrl}>
+                                <img src={previewImageUrl} alt={product.name} class="product-img" />
+                            </template>
+                            <template if:false={previewImageUrl}>
+                                <template if:true={product.previewImage}>
+                                    <lightning-formatted-rich-text 
+                                        class="rich-text-fallback"
+                                        value={product.previewImage}>
+                                    </lightning-formatted-rich-text>
+                                </template>
+                                <template if:false={product.previewImage}>
+                                    <lightning-icon icon-name="standard:product" size="medium"></lightning-icon>
+                                </template>
+                            </template>
+                        </div>
+
+                        <!-- Meta Details -->
+                        <div class="product-details">
+                            <div class="title-row">
+                                <h1 class="product-name" title={product.name}>{product.name}</h1>
+                                <span class={statusClass}>
+                                    <span class="dot"></span>
+                                    {statusLabel}
+                                </span>
+                            </div>
+
+                            <div class="meta-strip">
+                                <div class="meta-item">
+                                    <span class="lbl">Product Code</span>
+                                    <span class="val">{product.productCode}</span>
+                                </div>
+                                <span class="sep">|</span>
+                                <div class="meta-item">
+                                    <span class="lbl">SKU</span>
+                                    <span class="val">{product.sku}</span>
+                                </div>
+                                <span class="sep">|</span>
+                                <div class="meta-item">
+                                    <span class="lbl">Average Cost</span>
+                                    <span class="val">{product.averageCost}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon neutral-icon">
+                                <lightning-icon icon-name="utility:package" size="xx-small"></lightning-icon>
+                            </div>
+                            <div class="metric-text">
+                                <span class="metric-lbl">In Hand</span>
+                                <span class="metric-num">{totalInHandStock}</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-icon green-icon">
+                                <lightning-icon icon-name="utility:package" size="xx-small"></lightning-icon>
+                            </div>
+                            <div class="metric-text">
+                                <span class="metric-lbl">Available Stock</span>
+                                <span class="metric-num text-success">{totalAvailableStock}</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-icon neutral-icon">
+                                <lightning-icon icon-name="utility:lock" size="xx-small"></lightning-icon>
+                            </div>
+                            <div class="metric-text">
+                                <span class="metric-lbl">Reserved Stock</span>
+                                <span class="metric-num">{totalReservedStock}</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-icon blue-icon">
+                                <lightning-icon icon-name="utility:truck" size="xx-small"></lightning-icon>
+                            </div>
+                            <div class="metric-text">
+                                <span class="metric-lbl">Incoming Stock</span>
+                                <span class="metric-num text-blue">{totalIncomingStock}</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-icon neutral-icon">
+                                <lightning-icon icon-name="utility:company" size="xx-small"></lightning-icon>
+                            </div>
+                            <div class="metric-text">
+                                <span class="metric-lbl">Warehouses</span>
+                                <span class="metric-num">{warehouseStocks.length}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- AVAILABLE INVENTORY TABLE -->
+                <!-- ================================================= -->
+                <div class="data-block">
+                    <div class="block-header">
+                        <span class="block-title">Available Inventory</span>
+                        <span class="block-sub">Current stock by facility</span>
+                    </div>
+
+                    <template if:true={hasWarehouseStock}>
+                        <div class="table-container">
+                            <table class="grid-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 40%;">Warehouse</th>
+                                        <th class="align-right">In Hand</th>
+                                        <th class="align-right">Available</th>
+                                        <th class="align-right">Reserved</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={warehouseStocks} for:item="wh">
+                                        <tr key={wh.warehouseId}>
+                                            <td>
+                                                <button class="link-btn" data-id={wh.warehouseId} onclick={handleWarehouseClick}>
+                                                    {wh.warehouseName}
+                                                </button>
+                                            </td>
+                                            <td class="align-right">{wh.inHandStock}</td>
+                                            <td class="align-right">
+                                                <span class="badge-stock success">{wh.availableStock}</span>
+                                            </td>
+                                            <td class="align-right text-subtle">{wh.reservedStock}</td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </template>
+
+                    <template if:false={hasWarehouseStock}>
+                        <div class="empty-row">No warehouse inventory found.</div>
+                    </template>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- INCOMING PURCHASE ORDERS -->
+                <!-- ================================================= -->
+                <div class="data-block last-block">
+                    <div class="block-header">
+                        <span class="block-title">Incoming Purchase Orders</span>
+                        <span class="block-sub">Pending deliveries by warehouse</span>
+                    </div>
+
+                    <template if:true={hasPurchaseOrders}>
+                        <div class="po-group-wrap">
+                            <template for:each={openPurchaseOrders} for:item="group">
+                                <div class="po-container" key={group.distributionChannel}>
+                                    <div class="po-header">
+                                        <div class="po-dest">
+                                            <lightning-icon icon-name="utility:home" size="xx-small"></lightning-icon>
+                                            <strong>{group.warehouseName}</strong>
+                                        </div>
+                                        <span class="pending-pill">
+                                            Pending Receipt: <strong>{group.totalPendingQuantity}</strong>
+                                        </span>
+                                    </div>
+
+                                    <div class="table-container">
+                                        <table class="grid-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>PO Number</th>
+                                                    <th>Supplier</th>
+                                                    <th class="align-right">Ordered</th>
+                                                    <th class="align-right">Received</th>
+                                                    <th class="align-right">Remaining</th>
+                                                    <th>Expected Date</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <template for:each={group.purchaseOrders} for:item="po">
+                                                    <tr key={po.id}>
+                                                        <td>
+                                                            <button class="link-btn font-mono" data-id={po.id} onclick={handlePurchaseOrderClick}>
+                                                                {po.poNumber}
+                                                            </button>
+                                                        </td>
+                                                        <td class="truncate" title={po.supplierName}>{po.supplierName}</td>
+                                                        <td class="align-right text-subtle">{po.orderedQuantity}</td>
+                                                        <td class="align-right text-subtle">{po.receivedQuantity}</td>
+                                                        <td class="align-right">
+                                                            <span class="badge-stock incoming">{po.remainingQuantity}</span>
+                                                        </td>
+                                                        <td>
+                                                            <lightning-formatted-date-time
+                                                                value={po.expectedDate}
+                                                                year="numeric"
+                                                                month="short"
+                                                                day="2-digit">
+                                                            </lightning-formatted-date-time>
+                                                        </td>
+                                                        <td>
+                                                            <span class="status-pill">{po.status}</span>
+                                                        </td>
+                                                    </tr>
+                                                </template>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+
+                    <template if:false={hasPurchaseOrders}>
+                        <div class="empty-row">No pending purchase orders for this item.</div>
+                    </template>
+                </div>
+
+            </template>
+        </template>
+    </div>
+</template>

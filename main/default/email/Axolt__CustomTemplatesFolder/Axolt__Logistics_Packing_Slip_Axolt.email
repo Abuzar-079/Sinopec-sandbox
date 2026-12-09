@@ -1,0 +1,541 @@
+<messaging:emailTemplate subject="Packing Slip" recipientType="Contact" relatedToType="Axolt__Package__c">
+    <messaging:htmlEmailBody >
+        <html>
+
+        <head>
+            <META http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        </head>
+
+        <body>
+
+
+
+
+
+            <div>
+                <div>
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                        <tr>
+
+                            <td style="font-family:'Open Sans',sans-serif;font-size:22px;color:#757575;padding:5px;text-align:center">PACKING SLIP</td>
+                        </tr>
+                    </table>
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                        <tr>
+                            <td width="29%" style="font-family:'Open Sans',sans-serif;font-size:14px;color:#757575;padding:5px"><strong style="font-size:16px"><apex:outputText id="Org1" value="{!$Organization.Name}" /></strong><br/>
+                                <!--<apex:outputText id="Org2" value="{!$Organization.Street}" />&nbsp;
+                                <apex:outputText id="Org3" value="{!$Organization.City}" />&nbsp;
+                                <apex:outputText id="Org4" value="{!$Organization.State}" /> <br/>
+                                <apex:outputText id="Org5" value="{!$Organization.Country}" /> <br/>
+                                <apex:outputText id="Org6" value="{!$Organization.Phone}" /><br/>
+                                <apex:outputText id="Org7" value="{!$Organization.Fax}" />-->
+                            </td>
+                            <td width="62%" align="right">
+                              <!--  <apex:image url="https://erp-mark-7-dev-ed--c.eu14.content.force.com/servlet/servlet.ImageServer?id=0151o000004NFir&oid=00D24000000q8Wb&lastMod=1514987141000" width="202" height="85" /> -->
+                               <!-- <apex:image url="{!$Resource.CompanyLogo}" alt="Company Logo" width="202" height="85" />-->
+                               <apex:image url="{!$Label.axolt__CompanyLogo}" alt="Company Logo" width="150" height="65"/>
+                                
+                            </td>
+                            <td width="1%"> </td>
+                        </tr>
+                    </table>
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                        <tr>
+                            <td width="32%" height="50"> </td>
+                        </tr>
+                        <tr>
+                            <td style="font-family:'Open Sans',sans-serif;font-size:14px;color:#757575;padding:5px;vertical-align: top;"><strong>From</strong><br/>
+                                <apex:outputText id="compName" value="{!$Organization.Name}" /><br/>
+                                <apex:outputText id="a1" value="{!$Organization.Street}" />&nbsp;
+                                <br/>
+                                <apex:outputText id="city" value="{!$Organization.City}" />&nbsp;
+                                <apex:outputText id="county" value="{!$Organization.State}" />&nbsp;
+                                <apex:outputText id="country" value="{!$Organization.Country}" />&nbsp;
+                                <apex:outputText id="pc" value="{!$Organization.PostalCode}" /><br/>
+                                <apex:outputText id="phone" value="{!$Organization.Phone}" />
+                            </td>
+                            <td width="32%" style="font-family:'Open Sans',sans-serif;font-size:14px;color:#757575;padding:5px;vertical-align: top;"><strong>Ship To</strong><br/>
+
+                                <apex:outputPanel rendered="{!relatedTo.Axolt__Logistic__c != null}">
+                                    {!relatedTo.Logistic__r.To_Address__r.Contact__r.Name}<br/>
+                                    {!relatedTo.Logistic__r.To_Address__r.Customer__r.Name} <br/>
+                                    {!relatedTo.Logistic__r.To_Address__r.Address_Line1__c}&nbsp;
+                                    {!relatedTo.Logistic__r.To_Address__r.Address_Line2__c}&nbsp;
+                                    {!relatedTo.Logistic__r.To_Address__r.Address_Line3__c} <br/>
+                                    {!relatedTo.Logistic__r.To_Address__r.City__c}&nbsp;
+                                    {!relatedTo.Logistic__r.To_Address__r.Postal_Code__c} <br/>
+                                    
+                                    <apex:outputPanel rendered="{!relatedTo.Logistic__r.To_Address__r.Axolt__State__c != null}">
+                                        {!relatedTo.Logistic__r.To_Address__r.Axolt__State__c} 
+                                        <br/>
+                                    </apex:outputPanel>
+                                    
+                                    {!relatedTo.Logistic__r.To_Address__r.Axolt__Country__c}<br/>
+                                    {!relatedTo.Logistic__r.To_Address__r.Contact__r.Phone}
+                                </apex:outputPanel>
+                                
+                                <apex:outputPanel rendered="{!AND(
+                                    relatedTo.Axolt__Logistic__c == null, 
+                                    relatedTo.Axolt__Purchase_Order__c != null
+                                )}">
+                                    {!relatedTo.Purchase_Order__r.Vendor_Address__r.Contact__r.Name}<br/>
+                                    {!relatedTo.Purchase_Order__r.Vendor_Address__r.Customer__r.Name} <br/>
+                                    {!relatedTo.Purchase_Order__r.Vendor_Address__r.Address_Line1__c}&nbsp;
+                                    {!relatedTo.Purchase_Order__r.Vendor_Address__r.Address_Line2__c}&nbsp;
+                                    {!relatedTo.Purchase_Order__r.Vendor_Address__r.Address_Line3__c} <br/>
+                                    {!relatedTo.Purchase_Order__r.Vendor_Address__r.City__c}&nbsp;
+                                    {!relatedTo.Purchase_Order__r.Vendor_Address__r.Postal_Code__c} <br/>
+                                    
+                                    {!relatedTo.Purchase_Order__r.Vendor_Address__r.State__c} <br/>
+                                    {!relatedTo.Purchase_Order__r.Vendor_Address__r.Country__c}<br/>
+                                    {!relatedTo.Purchase_Order__r.Vendor_Address__r.Contact__r.Phone}<br/>
+                                </apex:outputPanel>
+                                
+                                <apex:outputPanel rendered="{!AND(
+                                    relatedTo.Axolt__Logistic__c == null, 
+                                    relatedTo.Axolt__Purchase_Order__c == null,
+                                    relatedTo.Axolt__Transfer_Order__c != null
+                                )}">
+                                    {!relatedTo.Transfer_Order__r.To_Address__r.Contact__r.Name}<br/>
+                                    {!relatedTo.Transfer_Order__r.To_Address__r.Customer__r.Name} <br/>
+                                    {!relatedTo.Transfer_Order__r.To_Address__r.Address_Line1__c}&nbsp;
+                                    {!relatedTo.Transfer_Order__r.To_Address__r.Address_Line2__c}&nbsp;
+                                    {!relatedTo.Transfer_Order__r.To_Address__r.Address_Line3__c} <br/>
+                                    {!relatedTo.Transfer_Order__r.To_Address__r.City__c}&nbsp;
+                                    {!relatedTo.Transfer_Order__r.To_Address__r.Postal_Code__c} <br/>
+                                    
+                                    {!relatedTo.Transfer_Order__r.To_Address__r.State__c} <br/>
+                                    {!relatedTo.Transfer_Order__r.To_Address__r.Country__c}<br/>
+                                    {!relatedTo.Transfer_Order__r.To_Address__r.Contact__r.Phone}<br/>
+                                    {!relatedTo.Transfer_Order__r.To_Address__r.Contact__r.Fax}
+                                </apex:outputPanel>
+                                                            </td>
+                            <td width="2%"> </td>
+                        </tr>
+                    </table>
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                        <tr>
+                            <td height="30"> </td>
+                        </tr>
+                        <tr style="background:#BDBDBD">
+                            <td style="font-family:'Open Sans',sans-serif;font-size:14px;color:#ffffff;padding:5px;text-align:center;text-transform:uppercase">Package Line Items</td>
+                        </tr>
+                    </table>
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                        <thead>
+                            <tr style="background:#f7f7f7">
+                                <th width="32%" style="font-family: 'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left;">Item</th>
+                                <th width="22%" style="font-family: 'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left;">SKU</th>
+                                <!--  <th width="11%" style="font-family: 'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left">Package</th>-->
+                                
+                                <th width="16%" style="font-family: 'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left">Date Packed</th>
+                                <!-- <th width="3%" style="font-family: 'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px;text-align:right">Tracking Number </th> -->
+                               <th width="18%" style="font-family: 'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left">Order Number </th>
+                                <!-- <th width="11%" style="font-family: 'Open Sans', sans-serif;font-size:14px;color:#757575;text-align:left">Packer Name</th> -->
+                                <th width="12%" style="font-family: 'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left">Quantity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- <apex:repeat value="{!relatedTo.Package_Lists__r}" var="q"> 
+                                <tr style="display:{!if(q.Axolt__MRP_Material_Requirement_Planning__c == '','','none')}">
+                                   <!-- <td style="font-family: 'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px">
+                                        {!q.Package__r.Name}
+                                    </td> -->
+                                   <!--  <td style="font-family:'Open Sans',sans-serif;font-size:14px;color:#757575;padding:5px">
+                                        {!q.Axolt__SKU__c}
+                                    </td>
+                                    <td style="font-family: 'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px">
+                                        <apex:outputPanel rendered="{!if(relatedTo.Axolt__Logistic__c != null, true, false)}">
+                                        {!q.Logistic_Line_Item__r.Product__r.Name}
+                                    </apex:outputPanel>
+                                                                       
+                                    <apex:outputPanel rendered="{!if(AND((relatedTo.Axolt__Work_Order__c != null),(relatedTo.Axolt__Logistic__c == null)), true, false)}">
+                                        {!q.Work_Order_Line_Items__r.Product__r.Name}    
+                                    </apex:outputPanel>
+                                    
+                                     <apex:outputPanel rendered="{!if(AND((relatedTo.Axolt__Work_Order__c != null),(relatedTo.Axolt__Logistic__c == null)), true, false)}">
+                                        {!q.Work_Order_Line_Items__r.Asset__r.Name}    
+                                    </apex:outputPanel>
+                                    
+                                    <apex:outputPanel rendered="{!if(AND((relatedTo.Axolt__Purchase_Order__c != null),(relatedTo.Axolt__Logistic__c == null)), true, false)}">
+                                        {!q.Purchase_Line_Items__r.Product__r.Name}    
+                                    </apex:outputPanel>
+                                    
+                                    <apex:outputPanel rendered="{!if(AND((relatedTo.Axolt__Transfer_Order__c != null),(relatedTo.Axolt__Logistic__c == null)), true, false)}">
+                                        {!q.Transfer_Order_Line_Item__r.Products__r.Name}    
+                                    </apex:outputPanel>
+                                    
+                                    <apex:outputPanel rendered="{!if(relatedTo.Axolt__Transfer_Order__c != null, true, false)}">
+                                        {!q.Transfer_Order_Line_Item__r.Asset__r.Name}    
+                                    </apex:outputPanel>
+                                     
+                                    </td>
+                                    <td style="font-family:'Open Sans',sans-serif;font-size:14px;color:#757575;padding:5px">
+                                        {!q.Axolt__Quantity__c}
+                                    </td>
+                                    
+                                 <!--   <td style="font-family:'Open Sans',sans-serif;font-size:14px;color:#757575;padding:5px">
+                                        {!q.Package__r.Owner.Name}
+                                    </td> -->
+
+                                   <!--  <td style="font-family:'Open Sans',sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left">
+                                        <apex:outputText value="{0,date, dd/MM/yyyy}">
+                                        <apex:param value="{!q.Package__r.CreatedDate}"/>
+                                    </apex:outputText>
+                                    </td>
+                                   <!-- <td style="font-family:'Open Sans',sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left">
+                                         {!q.Package__r.Axolt__Tracking_Number__c} 
+                                     </td> -->
+                                  <!--    <td style="font-family:'Open Sans',sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left">
+                                         {!q.Package__r.Axolt__Order__r.Name} 
+                                     </td>
+                                </tr>
+                                
+                                <tr style="display:{!if(q.Axolt__MRP_Material_Requirement_Planning__c != '','','none')}">
+                                    <td style="font-family:'Open Sans',sans-serif;font-size:14px;color:#757575;padding:5px">
+                                        {!q.Package__r.Name}  
+                                    </td>
+                                    <td style="font-family:'Open Sans',sans-serif;font-size:14px;color:#757575;padding:5px">
+                                        {!q.MRP_Material_Requirement_Planning__r.MRP_Product__r.Name}
+                                    </td>
+                                    <td style="font-family:'Open Sans',sans-serif;font-size:14px;color:#757575;padding:5px">
+                                        {!q.Axolt__Quantity__c}
+                                    </td>
+                                    <td style="font-family:'Open Sans',sans-serif;font-size:14px;color:#757575;padding:5px">
+                                        {!q.Axolt__SKU__c}
+                                    </td>
+                                    <td style="font-family:'Open Sans',sans-serif;font-size:14px;color:#757575;padding:5px">
+                                        {!q.Package__r.Owner.Name}
+                                    </td>
+
+                                    <td style="font-family:'Open Sans',sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left">
+                                        <apex:outputText value="{0,date, dd/MM/yyyy}">
+                                        <apex:param value="{!q.Package__r.CreatedDate}"/>
+                                    </apex:outputText>
+                                    </td>
+                                    <td style="font-family:'Open Sans',sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left">
+                                         {!q.Package__r.Axolt__Tracking_Number__c} 
+                                     </td>
+                                </tr>
+                            </apex:repeat>-->
+                            <apex:variable var="prevBOM" value="" />
+                            <apex:variable var="slNo" value="{!0}" />
+
+                            <apex:repeat value="{!relatedTo.Axolt__Package_Lists__r}" var="q">
+ 
+            <!-- ================= KIT HEADER ================= -->
+            <apex:outputPanel rendered="{!AND(
+                NOT(ISBLANK(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__c)),
+                prevBOM != q.Axolt__Logistic_Line_Item__r.Axolt__BOM__c
+            )}">
+            <apex:variable var="slNo" value="{!slNo + 1}" />
+            
+            <tr style="page-break-inside:avoid; break-inside:avoid;">
+            
+            <!-- ITEM -->
+            <td width="32%" style="font-family:'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left;vertical-align:top;">
+                <strong>
+                    <apex:outputText value="{!slNo}. " />
+                    <apex:outputText value="{!LEFT(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__r.Axolt__Product__r.Name, 20)}" />
+
+<apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__r.Axolt__Product__r.Name, 21, 20)}" 
+                 escape="false" 
+                 rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__r.Axolt__Product__r.Name) > 20}" />
+
+<apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__r.Axolt__Product__r.Name, 41, 20)}" 
+                 escape="false" 
+                 rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__r.Axolt__Product__r.Name) > 40}" />
+
+<apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__r.Axolt__Product__r.Name, 61, 20)}" 
+                 escape="false" 
+                 rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__r.Axolt__Product__r.Name) > 60}" />
+
+<apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__r.Axolt__Product__r.Name, 81, 20)}" 
+                 escape="false" 
+                 rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__r.Axolt__Product__r.Name) > 80}" />
+                </strong>
+            </td>
+            
+            <!-- SKU -->
+            <td width="22%" style="font-family:'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left;vertical-align:top;">
+                <strong>
+                    <apex:outputText value="{!LEFT(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit, 12)}" />
+                    
+                    <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit, 13, 12)}"
+                                     escape="false"
+                                     rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit) > 12}" />
+                    
+                    <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit, 25, 12)}"
+                                     escape="false"
+                                     rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit) > 24}" />
+                    
+                    <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit, 37, 12)}"
+                                     escape="false"
+                                     rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit) > 36}" />
+                    
+                    <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit, 49, 12)}"
+                                     escape="false"
+                                     rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit) > 48}" />
+                </strong>
+            </td>
+            
+            <!-- DATE -->
+            <td width="16%" style="font-family:'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left;word-wrap:break-word;white-space:normal;vertical-align:top;">
+                <strong>
+                    <apex:outputText value="{0,date, dd/MM/yyyy}">
+                        <apex:param value="{!q.Axolt__Package__r.CreatedDate}" />
+                    </apex:outputText>
+                </strong>
+            </td>
+            
+            <!-- ORDER -->
+            <td width="18%" style="font-family:'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left;word-wrap:break-word;white-space:normal;vertical-align:top;">
+                  <strong>
+                {!q.Axolt__Package__r.order__r.name}
+                 </strong>
+            </td>
+
+            <!-- QUANTITY -->
+            <td width="12%" style="font-family:'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left;word-wrap:break-word;white-space:normal;vertical-align:top;">
+                <strong>
+                    <apex:variable var="kitTotal" value="{!0}" />
+                    <apex:repeat value="{!relatedTo.Axolt__Package_Lists__r}" var="comp">
+                        <apex:outputPanel rendered="{!comp.Axolt__Logistic_Line_Item__r.Axolt__BOM__c == q.Axolt__Logistic_Line_Item__r.Axolt__BOM__c}">
+                            <apex:variable var="kitTotal"
+                                value="{!comp.Axolt__Quantity__c / comp.Axolt__Logistic_Line_Item__r.Axolt__BOM_Line_Item__r.Axolt__Quantity__c}" />
+                        </apex:outputPanel>
+                    </apex:repeat>
+                    
+                    <apex:outputText value="{0,number,0.0}">
+                        <apex:param value="{!kitTotal}" />
+                    </apex:outputText>
+                </strong>
+            </td>
+            
+            </tr>
+            
+            <apex:variable var="prevBOM" value="{!q.Axolt__Logistic_Line_Item__r.Axolt__BOM__c}" />
+            
+            </apex:outputPanel>
+            
+            
+            <!-- ================= Kit BOM Line Items For Kit Product ================= -->
+            <apex:outputPanel rendered="{!NOT(ISBLANK(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__c))}">
+            
+            <tr style="page-break-inside:avoid; break-inside:avoid;">
+            
+            <!-- ITEM (WITH BULLET) -->
+            <td width="32%" style="font-family:'Open Sans',sans-serif;text-align:left;vertical-align:top;font-size:14px;color:#9E9E9E;padding:5px;padding-left:16px;word-wrap:break-word;white-space:normal;">
+                <ul style="list-style:none;padding:0;margin:0;padding-left:10px;">
+                    <li style="margin-left:0px;">
+                        <span style="margin-right:6px;">&#8226;</span>
+                        
+                            <apex:outputText value="{!LEFT(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.Name, 20)}" />
+                            <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.Name, 21, 20)}"
+                                             escape="false"
+                                             rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.Name) > 20}" />
+                            <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.Name, 41, 20)}"
+                                             escape="false"
+                                             rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.Name) > 40}" />
+                            <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.Name, 61, 20)}"
+                                             escape="false"
+                                             rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.Name) > 60}" />
+                        
+                    </li>
+                </ul>
+            </td>
+            
+            <!-- SKU (NO BULLET) -->
+            <td width="22%" style="font-family:'Open Sans', sans-serif;font-size:14px;color:#9E9E9E;padding:5px;text-align:left;vertical-align:top;">
+              <!--  <apex:outputText value="{!LEFT(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit, 12)}" />
+                
+                <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit, 13, 12)}"
+                                 escape="false"
+                                 rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit) > 12}" />
+                
+                <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit, 25, 12)}"
+                                 escape="false"
+                                 rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit) > 24}" />
+                
+                <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit, 37, 12)}"
+                                 escape="false"
+                                 rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit) > 36}" />
+                
+                <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit, 49, 12)}"
+                                 escape="false"
+                                 rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit) > 48}" /> -->
+           
+           
+           
+          
+        <apex:outputText value="{!LEFT(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit, 12)}" />
+        <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit, 13, 12)}" escape="false" rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit) > 12}" />
+        <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit, 25, 12)}" escape="false" rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit) > 24}" />
+        <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit, 37, 12)}" escape="false" rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit) > 36}" />
+        <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit, 49, 12)}" escape="false" rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit) > 48}" />
+   
+            </td>
+            
+            <!-- DATE -->
+            <td width="16%" style="font-family:'Open Sans', sans-serif;font-size:14px;color:#9E9E9E;padding:5px;text-align:left;word-wrap:break-word;white-space:normal;vertical-align:top;">
+                <apex:outputText value="{0,date, dd/MM/yyyy}">
+                    <apex:param value="{!q.Axolt__Package__r.CreatedDate}" />
+                </apex:outputText>
+            </td>
+            
+            <!-- ORDER -->
+            <td width="18%" style="font-family:'Open Sans', sans-serif;font-size:14px;color:#9E9E9E;padding:5px;text-align:left;word-wrap:break-word;white-space:normal;vertical-align:top;">
+                {!q.Axolt__Package__r.order__r.name}
+            </td>
+
+            <!-- QUANTITY -->
+            <td width="12%" style="font-family:'Open Sans', sans-serif;font-size:14px;color:#9E9E9E;padding:5px;text-align:left;word-wrap:break-word;white-space:normal;vertical-align:top;">
+                {!q.Axolt__Quantity__c}
+            </td>
+            
+            </tr>
+            
+            </apex:outputPanel>
+            
+            
+            <!-- ================= NON-BOM ================= -->
+            <apex:outputPanel rendered="{!ISBLANK(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__c)}">
+            <apex:variable var="slNo" value="{!slNo + 1}" />
+            
+            <tr style="page-break-inside:avoid; break-inside:avoid;">
+ 
+            <!-- ITEM -->
+            <td width="32%" style="font-family:'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left;word-wrap:break-word;white-space:normal;vertical-align:top;">
+               <!-- LOGISTIC -->
+                    <apex:outputPanel rendered="{!relatedTo.Axolt__Logistic__c != null}">
+                        <strong>
+                        <apex:outputText value="{!slNo}. " />
+                        <apex:outputText value="{!LEFT(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.Name, 20)}" />
+                        
+                        <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.Name, 21, 20)}"
+                                         escape="false"
+                                         rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.Name) > 20}" />
+                        <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.Name, 41, 20)}"
+                                         escape="false"
+                                         rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.Name) > 40}" />
+                        <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.Name, 61, 20)}"
+                                         escape="false"
+                                         rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.Name) > 60}" />
+                        </strong>
+                    </apex:outputPanel>
+                    
+                    <!-- PURCHASE ORDER -->
+                    <apex:outputPanel rendered="{!relatedTo.Axolt__Purchase_Order__c != null}">
+                        <strong>
+                        <apex:outputText value="{!slNo}. " />
+                        <apex:outputText value="{!LEFT(q.Axolt__Purchase_Line_Items__r.Axolt__Product__r.Name, 20)}" />
+                        
+                        <apex:outputText value="<br/>{!MID(q.Axolt__Purchase_Line_Items__r.Axolt__Product__r.Name, 21, 20)}"
+                                         escape="false"
+                                         rendered="{!LEN(q.Axolt__Purchase_Line_Items__r.Axolt__Product__r.Name) > 20}" />
+                        <apex:outputText value="<br/>{!MID(q.Axolt__Purchase_Line_Items__r.Axolt__Product__r.Name, 41, 20)}"
+                                         escape="false"
+                                         rendered="{!LEN(q.Axolt__Purchase_Line_Items__r.Axolt__Product__r.Name) > 40}" />
+                        <apex:outputText value="<br/>{!MID(q.Axolt__Purchase_Line_Items__r.Axolt__Product__r.Name, 61, 20)}"
+                                         escape="false"
+                                         rendered="{!LEN(q.Axolt__Purchase_Line_Items__r.Axolt__Product__r.Name) > 60}" />
+                        </strong>
+                    </apex:outputPanel>
+                    
+                    <!-- TRANSFER ORDER -->
+                    <apex:outputPanel rendered="{!relatedTo.Axolt__Transfer_Order__c != null}">
+                        <strong>
+                        <apex:outputText value="{!slNo}. " />
+                        <apex:outputText value="{!LEFT(q.Axolt__Transfer_Order_Line_Item__r.Axolt__Products__r.Name, 20)}" />
+                        
+                        <apex:outputText value="<br/>{!MID(q.Axolt__Transfer_Order_Line_Item__r.Axolt__Products__r.Name, 21, 20)}"
+                                         escape="false"
+                                         rendered="{!LEN(q.Axolt__Transfer_Order_Line_Item__r.Axolt__Products__r.Name) > 20}" />
+                        <apex:outputText value="<br/>{!MID(q.Axolt__Transfer_Order_Line_Item__r.Axolt__Products__r.Name, 41, 20)}"
+                                         escape="false"
+                                         rendered="{!LEN(q.Axolt__Transfer_Order_Line_Item__r.Axolt__Products__r.Name) > 40}" />
+                        <apex:outputText value="<br/>{!MID(q.Axolt__Transfer_Order_Line_Item__r.Axolt__Products__r.Name, 61, 20)}"
+                                         escape="false"
+                                         rendered="{!LEN(q.Axolt__Transfer_Order_Line_Item__r.Axolt__Products__r.Name) > 60}" />
+                        </strong>
+                    </apex:outputPanel>
+            </td>
+            
+            <!-- SKU -->
+            <td width="22%" style="font-family:'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left;word-wrap:break-word;white-space:normal;vertical-align:top;">
+                  <strong>
+        <apex:outputText value="{!LEFT(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit, 12)}" />
+        <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit, 13, 12)}" escape="false" rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit) > 12}" />
+        <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit, 25, 12)}" escape="false" rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit) > 24}" />
+        <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit, 37, 12)}" escape="false" rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit) > 36}" />
+        <apex:outputText value="<br/>{!MID(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit, 49, 12)}" escape="false" rendered="{!LEN(q.Axolt__Logistic_Line_Item__r.Axolt__Product__r.StockKeepingUnit) > 48}" />
+         </strong>
+            </td>
+            
+            <!-- DATE -->
+            <td width="16%" style="font-family:'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left;word-wrap:break-word;white-space:normal;vertical-align:top;">
+                 <strong> <apex:outputText value="{0,date, dd/MM/yyyy}">
+                    <apex:param value="{!q.Axolt__Package__r.CreatedDate}" />
+                </apex:outputText>  </strong>
+            </td>
+            
+            <!-- ORDER -->
+            <td width="18%" style="font-family:'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left;word-wrap:break-word;white-space:normal;vertical-align:top;">
+                 <strong> {!q.Axolt__Package__r.Order__r.Name}  </strong>
+            </td>
+
+            <!-- QUANTITY -->
+            <td width="12%" style="font-family:'Open Sans', sans-serif;font-size:14px;color:#757575;padding:5px;text-align:left;word-wrap:break-word;white-space:normal;vertical-align:top;">
+                <strong>  {!q.Axolt__Quantity__c}   </strong>
+            </td>
+            
+            </tr>
+            
+            </apex:outputPanel>
+            
+        </apex:repeat>
+
+                            
+                        </tbody>
+                    </table>
+
+                    <table width="75%" border="0" cellspacing="0" cellpadding="0" style="width:45%; table-layout:fixed; border-collapse:collapse;margin-left: 50%;">
+                        <tr>
+                            <td width="80%" bgcolor="#f7f7f7" style="font-family: 'Open Sans', sans-serif;font-size:15px;color:#757575;text-align:center;padding:4px;"><strong>Total Quantity</strong></td>
+                            <td width="20%" bgcolor="#f7f7f7" style="font-family:'Open Sans', sans-serif;font-size:15px;color:#757575;padding:4px;padding-left:5px;text-align:center;">
+                                <apex:variable var="totalQty" value="{!0}" />
+                                <apex:variable var="prevTotalBOM" value="" />
+
+                                <apex:repeat value="{!relatedTo.Axolt__Package_Lists__r}" var="q">
+
+                                    <apex:outputPanel rendered="{!AND(NOT(ISBLANK(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__c)), prevTotalBOM != q.Axolt__Logistic_Line_Item__r.Axolt__BOM__c)}">
+                                        <apex:variable var="totalQty"
+                                            value="{!totalQty + (q.Axolt__Quantity__c / q.Axolt__Logistic_Line_Item__r.Axolt__BOM_Line_Item__r.Axolt__Quantity__c)}"/>
+                                        <apex:variable var="prevTotalBOM" value="{!q.Axolt__Logistic_Line_Item__r.Axolt__BOM__c}" />
+                                    </apex:outputPanel>
+
+                                    <apex:outputPanel rendered="{!ISBLANK(q.Axolt__Logistic_Line_Item__r.Axolt__BOM__c)}">
+                                        <apex:variable var="totalQty"
+                                            value="{!totalQty + q.Axolt__Quantity__c}"/>
+                                    </apex:outputPanel>
+
+                                </apex:repeat>
+
+                                <strong>
+                                    <apex:outputText value="{0,number,0.0}">
+                                        <apex:param value="{!totalQty}" />
+                                    </apex:outputText>
+                                </strong>
+                            </td>
+                        </tr>
+                    </table>
+
+                </div>
+            </div>
+
+        </body>
+
+        </html>
+    </messaging:htmlEmailBody>
+
+</messaging:emailTemplate>

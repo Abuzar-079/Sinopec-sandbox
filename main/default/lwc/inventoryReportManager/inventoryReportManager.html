@@ -1,0 +1,67 @@
+
+
+
+<template>
+    <lightning-card title="Inventory Report" icon-name="standard:report">
+        <div class="slds-p-around_medium">
+            
+            <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                <div class="slds-col">
+                    <lightning-input type="date" label="Start Date" value={startDate} onchange={handleDateChange} name="start"></lightning-input>
+                </div>
+                <div class="slds-col">
+                    <lightning-input type="date" label="End Date" value={endDate} onchange={handleDateChange} name="end"></lightning-input>
+                </div>
+                <div class="slds-col slds-align-bottom">
+                    <lightning-button label="Clear Dates" onclick={handleClearDates}></lightning-button>
+                </div>
+            </div>
+
+            <div class="slds-m-bottom_medium" style="height: 300px;">
+                <lightning-datatable
+                    key-field="productSku"
+                    data={tableData}
+                    columns={columns}
+                    is-loading={isLoading}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </div>
+            
+            <hr/>
+
+            <div class="slds-grid slds-gutters slds-v-bottom">
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input 
+                        type="email" 
+                        label="Recipient Email Address" 
+                        value={emailAddress} 
+                        onchange={handleEmailChange}
+                        placeholder="enter@email.com">
+                    </lightning-input>
+                </div>
+                <div class="slds-col">
+                    <lightning-button 
+                        variant="brand" 
+                        label="Send Report via Email" 
+                        onclick={handleSendEmail}
+                        disabled={isProcessing}>
+                    </lightning-button>
+                </div>
+            </div>
+
+            <div class="slds-m-top_medium">
+                <p class="slds-m-bottom_small">Or download the file directly to your computer:</p>
+                <lightning-button 
+                    label="Download Excel/CSV" 
+                    icon-name="utility:download" 
+                    onclick={handleDownload}
+                    disabled={isProcessing}>
+                </lightning-button>
+            </div>
+
+            <template if:true={isProcessing}>
+                <lightning-spinner alternative-text="Processing" size="small"></lightning-spinner>
+            </template>
+        </div>
+    </lightning-card>
+</template>

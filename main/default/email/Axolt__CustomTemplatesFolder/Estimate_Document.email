@@ -1,0 +1,500 @@
+<messaging:emailTemplate subject="Sales Order - {!RelatedTo.Name}" recipientType="Contact" relatedToType="Order">
+
+ <messaging:plainTextEmailBody >
+<html>
+<body style="margin:0; padding:0; background-color:#f3f5f7; font-family:Arial, Helvetica, sans-serif;">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f5f7; font-family: Arial, sans-serif;">
+    <tr>
+        <td align="center" style="padding:40px 0;line-height: 7px;">
+            
+            <table width="600" cellpadding="0" cellspacing="0" border="0" style="">
+                <tr>
+                    <td align="center" style="padding-bottom: 15px;">
+                        <apex:image url="{!$Label.axolt__CompanyLogo}" alt="Company Logo" width="160" />
+                        
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center">
+                       
+                        <h2 style="margin:20px 0 30px 0; color:#004791; font-size:24px; font-weight:bold; letter-spacing:-0.5px;line-height: 1.8;">
+                             Estimate Document from BuySinopec.com
+                        </h2>
+                    </td>
+                </tr>
+                
+            </table>
+
+            <table width="600" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff; border-radius:4px; border-collapse: separate; box-shadow:0 2px 10px rgba(0,0,0,0.05);">
+                <tr>
+                    <td style="padding: 20px 40px;">
+                        
+                        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                                <td style="padding-bottom: 15px; color:#444444; font-size:15px; line-height: 1.6;">
+                                    Thank you for giving <a href="https://www.buysinopec.com" style="color:#0b63c7; text-decoration:none;">BuySinopec.com</a> the opportunity to serve you - we truly appreciate your business!
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-bottom: 15px; color:#444444; font-size:15px; line-height: 1.6;">
+                                    We are here to help Monday through Friday, 8:00 AM - 6:00 PM EST at <strong>(855) 405-6789</strong>, or you can simply reply to this email.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-bottom: 30px; color:#444444; font-size:15px; line-height: 1.6;">
+                                    Thanks again for choosing <a href="https://www.buysinopec.com" style="color:#0b63c7; text-decoration:none;">BuySinopec.com</a>!
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; font-size:13px; color:#333;">
+                            <thead>
+                                <tr style="background-color:#e53935; color:#ffffff;line-height:1.2;">
+                                    <th align="left" width="14%" style="padding:12px 10px; font-weight:bold; text-transform:uppercase;">SKU</th>
+                                    <th align="left" width="19.5%" style="padding:12px 10px; font-weight:bold; text-transform:uppercase;">Item</th>
+                                    <th align="center" width="10%" style="padding:12px 10px; font-weight:bold; text-transform:uppercase;">Quantity</th>                                    
+                                    <th align="center" width="10%" style="padding:12px 10px; font-weight:bold; text-transform:uppercase;">Unit Price</th>
+                                    <th align="center" width="10%" style="padding:12px 10px; font-weight:bold; text-transform:uppercase;">Discount Per Unit</th>
+                                    <th align="center" width="12%" style="padding:12px 10px; font-weight:bold; text-transform:uppercase;">Discounted Unit Price</th>
+                                    <th align="center" width="10%" style="padding:12px 10px; font-weight:bold; text-transform:uppercase;">Tax</th>
+                                    <th align="right" width="14%" style="padding:12px 10px; font-weight:bold; text-transform:uppercase;">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                 <apex:repeat var="item" value="{!RelatedTo.OrderItems}">
+                                    <tr style="border-bottom:1px solid #eeeeee;">
+                                       <td width="14%" style="padding:15px 10px; line-height:1.4;">
+                                           {!IF(LEN(item.Product2.StockKeepingUnit) > 24, 
+                                              LEFT(item.Product2.StockKeepingUnit, 12) & '
+                                            ' & MID(item.Product2.StockKeepingUnit, 13, 12) & '
+                                            ' & MID(item.Product2.StockKeepingUnit, 25, 12),
+                                              IF(LEN(item.Product2.StockKeepingUnit) > 12,
+                                                LEFT(item.Product2.StockKeepingUnit, 12) & '
+                                            ' & MID(item.Product2.StockKeepingUnit, 13, 12),
+                                                item.Product2.StockKeepingUnit
+                                              )
+                                            )}
+                                       
+                                       
+                                       </td>
+                                        <td width="19.5%" style="padding:15px 10px; line-height:1.4;">
+                                           {!IF(LEN(item.Description) > 90, 
+                                              LEFT(item.Description, 30) & '
+                                            ' & MID(item.Description, 31, 30) & '
+                                            ' & MID(item.Description, 61, 30) & '
+                                            ' & MID(item.Description, 91, 30),
+                                              IF(LEN(item.Description) > 60,
+                                                LEFT(item.Description, 30) & '
+                                            ' & MID(item.Description, 31, 30) & '
+                                            ' & MID(item.Description, 61, 30),
+                                                IF(LEN(item.Description) > 30,
+                                                  LEFT(item.Description, 30) & '
+                                            ' & MID(item.Description, 31, 30),
+                                                  item.Description
+                                                )
+                                              )
+                                            )}
+                                        </td>
+                                        <td width="10%" align="center" style="padding:15px 10px;">
+                                            <apex:outputText value="{0,number,0}">
+                                                <apex:param value="{!item.Quantity}" />
+                                            </apex:outputText>
+                                        </td>
+                                        
+                                        <td width="10%" align="center" style="padding:15px 10px;">
+                                            <apex:outputText value="{0, number, currency}">
+                                                <apex:param value="{!item.UnitPrice}" />
+                                            </apex:outputText>
+                                        </td>
+                                        
+                                        <td width="10%" align="center" style="padding:15px 10px;">
+                                            <apex:outputText value="{0, number, currency}">
+                                                <apex:param value="{!BLANKVALUE(item.Axolt__Discount_Per_Unit__c, 0)}" />
+                                            </apex:outputText>
+                                        </td>
+                                        
+                                        <td width="12%" align="center" style="padding:15px 10px;">
+                                            <apex:outputText value="{0, number, currency}">
+                                                <apex:param value="{!item.Discounted_Unit_Price__c}" />
+                                            </apex:outputText>
+                                        </td>
+                                        
+                                        <td width="10%" align="center" style="padding:15px 10px;">
+                                            <apex:outputText value="{0, number, currency}">
+                                                <apex:param value="{!item.Axolt__Total_Tax__c}" />
+                                            </apex:outputText>
+                                        </td>
+                                        
+                                        <td width="14%" align="right" style="padding:15px 10px;">
+                                            <apex:outputText value="{0, number, currency}">
+                                                <apex:param value="{!item.Axolt__All_Total_Price__c}" />
+                                            </apex:outputText>
+                                        </td>
+                                    </tr>
+                                </apex:repeat>
+                            </tbody>
+                        </table>
+
+                        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                                <td align="right" style="padding-top: 20px;line-height: 1.2;">
+                                    <table width="240" cellpadding="0" cellspacing="0" border="0" style="font-size:15px; color:#333;">
+                                        <tr>
+                                            <td align="right" style="padding:5px 10px; color:#777;">Sub Total</td>
+                                                 <td align="right" style="padding:5px 0; width:100px;">
+                                                    <apex:outputText value="{0, number, currency}">
+                                                        <apex:param value="{!relatedTo.Axolt__Sub_Total__c}" />
+                                                    </apex:outputText>
+                                                </td>
+                                     </tr>                                                                                  
+                                        <!-- <tr>
+                                            <td align="right" style="padding:5px 10px; color:#777;">Net Amount</td>
+                                            <td align="right" style="padding:5px 0; width:100px;">${!relatedTo.Axolt__Net_Price__c}</td>
+                                        </tr>                                                                                   -->
+                                        <tr>
+                                            <td align="right" style="padding:5px 10px; color:#777;">Total Discount</td>
+                                             <td align="right" style="padding:5px 0;">
+                                                    <apex:outputText value="{0, number, currency}">
+                                                        <apex:param value="{!relatedTo.Axolt__TotalDiscount__c}" />
+                                                    </apex:outputText>
+                                                </td>    
+                                        </tr>                                                                                
+                                        <tr>                                          
+                                            <td align="right" style="padding:5px 10px; color:#777;">Shipment Handling Cost</td>
+                                              <td align="right" style="padding:5px 0;">
+                                                <apex:outputText value="{0, number, currency}">
+                                                    <apex:param value="{!relatedTo.Axolt__Shipment_Handling_Cost__c}" />
+                                                </apex:outputText>
+                                            </td>
+                                        </tr>                                                                                                                                                                                                              
+                                        <apex:outputText rendered="{!NOT(OR(relatedTo.Total_Tax1__c== 0, ISNULL(relatedTo.Total_Tax1__c)))}">
+                                        <tr>
+                                            <td align="right" style="padding:5px 10px; color:#777;">Tax ({!relatedTo.Axolt__Tax_Percent__c}%)</td>
+                                            <td align="right" style="padding:5px 0;">
+                                                    <apex:outputText value="{0, number, currency}">
+                                                        <apex:param value="{!relatedTo.Total_Tax1__c}" />
+                                                    </apex:outputText>
+                                                </td>  
+                                        </tr>
+                                        </apex:outputText>
+                                        <tr>
+                                            <td align="right" style="padding:10px 10px 5px 10px; font-size:18px; font-weight:bold;">Total</td>
+                                            <td align="right" style="padding:10px 0 5px 0; font-size:20px; font-weight:bold; color:#000;">
+                                                    <apex:outputText value="{0, number, currency}">
+                                                        <apex:param value="{!relatedTo.Axolt__Order_Amount__c}" />
+                                                    </apex:outputText>
+                                                </td> 
+                                        </tr>                                        
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                        
+                         <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                                <td align="center" style="padding: 40px 0 20px 0;">
+                                    <a href="{!$Label.Axolt__Order_Payment_Site_Link}{!RelatedTo.Id}"
+                                       target="_blank"
+                                       style="background-color:#004791; color:#ffffff; text-decoration:none; padding:15px 45px; border-radius:4px; font-size:16px; font-weight:bold; display:inline-block;">
+                                        Click here to pay online
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!--table width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                                <td align="center" style="padding: 40px 0 20px 0;">
+                                    <a href="{!$Label.Invoice_Payment_Site_Link}{!RelatedTo.Id}"
+                                       target="_blank"
+                                       style="background-color:#004791; color:#ffffff; text-decoration:none; padding:15px 45px; border-radius:4px; font-size:16px; font-weight:bold; display:inline-block;">
+                                        Click here to pay online
+                                    </a>
+                                </td>
+                            </tr>
+                        </table-->
+
+                        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top: 1px solid #eeeeee;">
+                            <tr>
+                                <td align="center" style="padding: 25px 0 25px 0px; font-size:12px; color:#888888;">
+                                    BuySinopec.com, 10055 Yamato Rd., Boca Raton, Florida 33498, United States                                
+                                </td>
+                            </tr>
+                        </table>
+
+                    </td>
+                </tr>
+            </table>
+
+        </td>
+    </tr>
+</table>
+</body>
+</html>
+</messaging:plainTextEmailBody>
+
+<messaging:htmlEmailBody >
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Estimate</title>
+</head>
+
+<body style="margin:0;padding:20px;font-family:Arial,sans-serif;color:#333;">
+
+  <!-- HEADER (match Invoice header exactly) -->
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center" style="background-color:#ffffff;">
+    <tr>
+      <td style="border-bottom:2px solid #999;">
+        <table width="100%">
+          <tr>
+            <td width="30%" valign="middle">
+              <apex:image url="{!$Label.axolt__CompanyLogo}" width="160"/>
+            </td>
+
+            <td width="30%" valign="top" style="font-size:13px;line-height:1.4;color:#333;padding-left:20px;">
+              BuySinopec.com<br/>
+              10055 Yamato Rd.<br/>
+              Boca Raton, Florida 33498<br/>
+              United States<br/>
+              (855) 405-6789
+            </td>
+
+            <td width="40%" valign="middle" align="right" style="font-size:40px;color:#888;line-height:1;">
+              Estimate
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  <!-- ADDRESS + INFO  -->
+  <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:30px;margin-top:10px;">
+    <tr>
+      <td width="60%" valign="top" style="font-family:Arial,sans-serif;font-size:12px;color:#333;">
+
+        <div style="margin-bottom:20px;">
+          <strong>Bill To :</strong><br/><br/>
+          <!---{!RelatedTo.Axolt__Company__r.Name}<br />-->
+          {!RelatedTo.Axolt__Bill_To_Address__r.Axolt__Customer__r.Name}<br />
+          {!RelatedTo.Axolt__Bill_To_Address__r.Axolt__Contact__r.Name}<br />
+          {!RelatedTo.Axolt__Bill_To_Address__r.Axolt__Address_Line1__c}<br/>
+          {!RelatedTo.Axolt__Bill_To_Address__r.Axolt__City__c},
+          {!RelatedTo.Axolt__Bill_To_Address__r.Axolt__State__c} 
+          {!RelatedTo.Axolt__Bill_To_Address__r.Axolt__Postal_Code__c}<br/>
+          {!RelatedTo.Axolt__Bill_To_Address__r.Axolt__Country__c}<br/>
+          {!RelatedTo.Axolt__Bill_To_Address__r.Axolt__Contact__r.Phone}<br/>
+     <!---{!RelatedTo.Axolt__Contact__r.Phone}--->
+        </div>
+
+        <div>
+          <strong>Ship To :</strong><br/><br/>
+          {!RelatedTo.Axolt__Ship_To_Address__r.Axolt__Customer__r.Name}<br />
+          {!RelatedTo.Axolt__Ship_To_Address__r.Axolt__Contact__r.Name}<br />
+         <!-- {!RelatedTo.Axolt__Contact__r.Name}<br/>-->
+          {!RelatedTo.Axolt__Ship_To_Address__r.Axolt__Address_Line1__c}<br/>
+          {!RelatedTo.Axolt__Ship_To_Address__r.Axolt__City__c},
+          {!RelatedTo.Axolt__Ship_To_Address__r.Axolt__State__c} 
+          {!RelatedTo.Axolt__Ship_To_Address__r.Axolt__Postal_Code__c}<br/>
+          {!RelatedTo.Axolt__Ship_To_Address__r.Axolt__Country__c}<br/>
+          {!RelatedTo.Axolt__Ship_To_Address__r.Axolt__Contact__r.Phone}<br/>
+        </div>
+
+      </td>
+
+      <td width="40%" valign="top" style="font-family:Arial,sans-serif;">
+        <table width="100%" cellpadding="5" cellspacing="0" style="border:1px solid #999;font-size:12px;">
+          <tr>
+            <td align="right" style="font-weight:bold;">Order # :</td>
+            <td align="right">{!relatedTo.OrderNumber}</td>
+          </tr>
+           <tr>
+            <td align="right" style="font-weight:bold;">PO Number : </td>
+            <td align="right">{!RelatedTo.OrderReferenceNumber}</td>
+          </tr>
+          <tr>
+            <td align="right" style="font-weight:bold;">Online Order ID : </td>
+            <td align="right">{!RelatedTo.Axolt__Customer_Purchase_Order_Reference__c}</td>
+          </tr>
+          <tr>
+            <td align="right" style="font-weight:bold;">Order Date :</td>
+            <td align="right">
+              <apex:outputText value="{0, date, M/d/yyyy}">
+                <apex:param value="{!relatedTo.EffectiveDate}" />
+              </apex:outputText>
+            </td>
+          </tr>         
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  <!-- ITEMS TABLE  -->
+  <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-family:Arial,sans-serif;">
+    <thead>
+      <tr>
+      <th align="left" width="14%" style="background:#e31e24;color:#fff;font-size:12px;padding:8px;text-align:left;text-transform:uppercase;">
+          SKU
+        </th>
+        <th align="left" width="19.5%" style="background:#e31e24;color:#fff;font-size:12px;padding:8px;text-align:left;text-transform:uppercase;">
+          Item
+        </th>
+        <th align="center" width="10%" style="background:#e31e24;color:#fff;font-size:12px;padding:8px;text-align:center;text-transform:uppercase;">
+          Quantity
+        </th>
+        <th align="center" width="10%" style="background:#e31e24;color:#fff;font-size:12px;padding:8px;text-align:center;text-transform:uppercase;">
+          Unit<br/>Price
+        </th>
+        <th align="center" width="10%" style="background:#e31e24;color:#fff;font-size:12px;padding:8px;text-align:center;text-transform:uppercase;">
+          Discount<br/>Per Unit
+        </th>
+       <!-- <th align="right" style="background:#e31e24;color:#fff;font-size:12px;padding:8px;text-align:center;text-transform:uppercase;">
+          Net Price
+        </th> -->
+        <th align="center" width="12%" style="background:#e31e24;color:#fff;font-size:12px;padding:8px;text-align:center;text-transform:uppercase;">
+          Discounted<br/>Unit Price
+        </th>
+        <th align="center"  width="10%" style="background:#e31e24;color:#fff;font-size:12px;padding:8px;text-align:center;text-transform:uppercase;">
+          Tax
+        </th>
+        <th align="right" width="14%" style="background:#e31e24;color:#fff;font-size:12px;padding:8px;text-align:right;text-transform:uppercase;">
+          Amount
+        </th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <apex:repeat value="{!relatedTo.OrderItems}" var="oi">
+        <tr>
+        <td width="14%" align="left" style="padding:10px 8px;border-bottom:1px dotted #e31e24;font-size:13px;">
+            <apex:outputText value="{!LEFT(oi.Product2.StockKeepingUnit, 12)}"/>
+<apex:outputPanel rendered="{!LEN(oi.Product2.StockKeepingUnit) > 12}">
+  <br/>
+  <apex:outputText value="{!MID(oi.Product2.StockKeepingUnit, 13, 12)}"/>
+</apex:outputPanel>
+<apex:outputPanel rendered="{!LEN(oi.Product2.StockKeepingUnit) > 24}">
+  <br/>
+  <apex:outputText value="{!MID(oi.Product2.StockKeepingUnit, 25, 12)}"/>
+</apex:outputPanel>
+          </td>
+          <td width="19.5%" style="padding:10px 8px;border-bottom:1px dotted #e31e24;font-size:13px;">
+          <apex:outputText value="{!LEFT(oi.Description, 30)}"/>
+<apex:outputPanel rendered="{!LEN(oi.Description) > 30}">
+  <br/>
+  <apex:outputText value="{!MID(oi.Description, 31, 30)}"/>
+</apex:outputPanel>
+<apex:outputPanel rendered="{!LEN(oi.Description) > 60}">
+  <br/>
+  <apex:outputText value="{!MID(oi.Description, 61, 30)}"/>
+</apex:outputPanel>
+<apex:outputPanel rendered="{!LEN(oi.Description) > 90}">
+  <br/>
+  <apex:outputText value="{!MID(oi.Description, 91, 30)}"/>
+</apex:outputPanel>
+<apex:outputPanel rendered="{!LEN(oi.Description) > 120}">
+  <br/>
+  <apex:outputText value="{!MID(oi.Description, 121, 30)}"/>
+</apex:outputPanel>
+            <!--{!oi.PricebookEntry.Product2.Name}
+            <!--<apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(oi.Description))}">
+              <span style="color:#777;font-size:11px;">{!oi.Description}</span>
+            </apex:outputPanel>-->
+          </td>
+
+        <td width="10%" align="center" style="padding:10px 8px;border-bottom:1px dotted #e31e24;font-size:13px;">
+    <apex:outputText value="{0,number,0}">
+        <apex:param value="{!oi.Quantity}" />
+    </apex:outputText>
+</td>
+
+<td width="10%" align="center" style="padding:10px 8px;border-bottom:1px dotted #e31e24;font-size:13px;">
+    <apex:outputText value="{0, number, currency}">
+        <apex:param value="{!oi.UnitPrice}" />
+    </apex:outputText>
+</td>
+
+<td width="10%" align="center" style="padding:10px 8px;border-bottom:1px dotted #e31e24;font-size:13px;">
+    <apex:outputText value="{0, number, currency}">
+        <apex:param value="{!BLANKVALUE(oi.Axolt__Discount_Per_Unit__c, 0)}" />
+    </apex:outputText>
+</td>
+
+<td width="12%" align="center" style="padding:10px 8px;border-bottom:1px dotted #e31e24;font-size:13px;">
+    <apex:outputText value="{0, number, currency}">
+        <apex:param value="{!oi.Discounted_Unit_Price__c}" />
+    </apex:outputText>
+</td> 
+
+<td width="10%" align="center" style="padding:10px 8px;border-bottom:1px dotted #e31e24;font-size:13px;">
+    <apex:outputText value="{0, number, currency}">
+        <apex:param value="{!oi.Axolt__Total_Tax__c}" />
+    </apex:outputText>
+</td>
+
+<td width="14%" align="right" style="padding:10px 8px;border-bottom:1px dotted #e31e24;font-size:13px;">
+    <apex:outputText value="{0, number, currency}">
+        <apex:param value="{!oi.Axolt__All_Total_Price__c}" />
+    </apex:outputText>
+</td>
+        </tr>
+      </apex:repeat>
+    </tbody>
+  </table>
+
+  <!-- TOTALS (match Invoice: 13px rows, 16px bold total, bottom border) -->
+ <table width="100%" cellpadding="5" cellspacing="0"
+         style="margin-top:10px;border-bottom:2px solid #999;padding-bottom:15px;font-family:Arial,sans-serif;">
+    <tr>
+      <td width="80%" align="right" style="font-size:13px;">Sub Total</td>
+      <td width="20%" align="right" style="font-size:13px;">
+        <apex:outputText value="{0, number, currency}">
+          <apex:param value="{!RelatedTo.Axolt__Sub_Total__c}" />
+        </apex:outputText>
+      </td>
+    </tr>
+
+    <tr>
+      <td align="right" style="font-size:13px;">Total Discount</td>
+      <td align="right" style="font-size:13px;">
+        <apex:outputText value="{0, number, currency}">
+          <apex:param value="{!RelatedTo.Axolt__TotalDiscount__c}" />
+        </apex:outputText>
+      </td>
+    </tr>   
+   
+      <tr>
+        <td align="right" style="font-size:13px;">Shipment Handling Cost:</td>
+        <td align="right" style="font-size:13px;">
+          <apex:outputText value="{0, number, currency}">
+            <apex:param value="{!RelatedTo.Axolt__Shipment_Handling_Cost__c}" />
+          </apex:outputText>
+        </td>
+      </tr>    
+
+    <tr>
+      <td align="right" style="font-size:13px;">Tax ({!RelatedTo.Axolt__Tax_Percent__c}%)</td>
+      <td align="right" style="font-size:13px;">
+        <apex:outputText value="{0, number, currency}">
+          <apex:param value="{!RelatedTo.Total_Tax1__c}" />
+        </apex:outputText>
+      </td>
+    </tr>
+
+    <tr>
+      <td align="right" style="font-size:16px;font-weight:bold;">Total:</td>
+      <td align="right" style="font-size:16px;font-weight:bold;">
+        <apex:outputText value="{0, number, currency}">
+          <apex:param value="{!RelatedTo.Axolt__Order_Amount__c}" />
+        </apex:outputText>
+      </td>
+    </tr>
+</table>
+
+  
+
+</body>
+</html>
+</messaging:htmlEmailBody>
+
+</messaging:emailTemplate>

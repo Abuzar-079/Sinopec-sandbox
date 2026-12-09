@@ -1,0 +1,28 @@
+/* Ensure the modal is visible and table has space */
+.table-scroll-container {
+    border: 1px solid #dddbda;
+    border-radius: .25rem;
+    background: white;
+}
+
+/* Stock Status Pill Styling */
+.stock-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background: #f3f3f3;
+    font-size: 11px;
+    font-weight: bold;
+}
+.stock-pill__dot {
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+.stock-pill--ok .stock-pill__dot { background: #2e844a; }
+.stock-pill--low .stock-pill__dot { background: #fe9339; }
+.stock-pill--none .stock-pill__dot { background: #ea001e; }
+.stock-pill--backorder .stock-pill__dot { background: #0176d3; }
+.stock-pill--kit .stock-pill__dot { background: #706e6b; }
