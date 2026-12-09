@@ -1,13 +1,13 @@
 <messaging:emailTemplate subject="Picking Slip - {!RelatedTo.Name}" recipientType="Contact" relatedToType="Axolt__Logistic__c">
 
-<messaging:plainTextEmailBody >
+<!-- <messaging:plainTextEmailBody >
 Hi {!Recipient.Name},
 
 Please find the picking slip for your order from Axolt Pvt Ltd. Your immediate attention to this order is appreciated.
 
 Thanks and Regards,
 Axolt Pvt Ltd.
-</messaging:plainTextEmailBody>
+</messaging:plainTextEmailBody> -->
 
 <messaging:htmlEmailBody >
 <html>
@@ -179,12 +179,12 @@ Axolt Pvt Ltd.
                                         value="{!comp.Axolt__Quantity__c / comp.Axolt__BOM_Line_Item__r.Axolt__Quantity__c}" />
                                 </apex:outputPanel>
                             </apex:repeat>
-                            <apex:outputText value="{0,number,0.0}">
+                            <apex:outputText value="{0,number,0.##}">
                                 <apex:param value="{!kitTotal}" />
                             </apex:outputText>
                         </td>
                         <td valign="top" align="right" style="font-size:13px;font-weight:bold;color:#111827;padding:12px 10px;border-bottom:1px solid #E5E7EB;vertical-align:top;text-align:right;">
-                            <apex:outputText value="{0,number,0.0}">
+                            <apex:outputText value="{0,number,0.##}">
                                 <apex:param value="{!kitPicked}" />
                             </apex:outputText>
                         </td>
@@ -209,12 +209,12 @@ Axolt Pvt Ltd.
                             {!RelatedTo.Axolt__Distribution_Channel__r.Name}
                         </td>
                         <td valign="top" align="right" style="font-size:12px;color:#6B7280;padding:10px 10px;border-bottom:1px solid #F0F1F3;vertical-align:top;text-align:right;">
-                            <apex:outputText value="{0,number,0.0}">
+                            <apex:outputText value="{0,number,0.##}">
                                 <apex:param value="{!item.Axolt__Quantity__c}" />
                             </apex:outputText>
                         </td>
                         <td valign="top" align="right" style="font-size:12px;color:#6B7280;padding:10px 10px;border-bottom:1px solid #F0F1F3;vertical-align:top;text-align:right;">
-                            <apex:outputText value="{0,number,0.0}">
+                            <apex:outputText value="{0,number,0.##}">
                                 <apex:param value="{!item.Axolt__Picked_Quantity__c}" />
                             </apex:outputText>
                         </td>
@@ -239,12 +239,12 @@ Axolt Pvt Ltd.
                             {!RelatedTo.Axolt__Distribution_Channel__r.Name}
                         </td>
                         <td valign="top" align="right" style="font-size:13px;color:#111827;padding:12px 10px;border-bottom:1px solid #E5E7EB;vertical-align:top;text-align:right;">
-                            <apex:outputText value="{0,number,0.0}">
+                            <apex:outputText value="{0,number,0.##}">
                                 <apex:param value="{!item.Axolt__Quantity__c}" />
                             </apex:outputText>
                         </td>
                         <td valign="top" align="right" style="font-size:13px;color:#111827;padding:12px 10px;border-bottom:1px solid #E5E7EB;vertical-align:top;text-align:right;">
-                            <apex:outputText value="{0,number,0.0}">
+                            <apex:outputText value="{0,number,0.##}">
                                 <apex:param value="{!item.Axolt__Picked_Quantity__c}" />
                             </apex:outputText>
                         </td>
@@ -296,7 +296,7 @@ Axolt Pvt Ltd.
                             <tr>
                                 <td style="font-size:16px;font-weight:bold;color:#111827;padding:16px 0 4px 0;text-transform:uppercase;text-align:left;">Total Quantity</td>
                                 <td align="right" style="font-size:20px;font-weight:bold;color:#D7192D;padding:16px 0 4px 0;text-align:right;">
-                                    <apex:outputText value="{0,number,0.0}">
+                                    <apex:outputText value="{0,number,0.##}">
                                         <apex:param value="{!totalQty}" />
                                     </apex:outputText>
                                 </td>
