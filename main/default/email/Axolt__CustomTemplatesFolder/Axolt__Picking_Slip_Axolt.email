@@ -20,7 +20,7 @@ Axolt Pvt Ltd.
 <tr><td align="center">
 
 <!-- ================= PAGE ================= -->
-<table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width:720px;background:#ffffff;font-family:Helvetica,Arial,sans-serif;">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width:720px;background:#ffffff;font-family:Helvetica,Arial,sans-serif;text-align:left;">
 
     <!-- ================= HEADER: logo | from | title + meta ================= -->
     <tr>
@@ -28,12 +28,12 @@ Axolt Pvt Ltd.
             <table width="100%" border="0" cellspacing="0" cellpadding="0" style="table-layout:fixed;">
                 <tr>
                     <!-- Logo -->
-                    <td width="27%" valign="top" style="vertical-align:top;padding-top:4px;">
+                    <td width="27%" valign="top" style="vertical-align:top;text-align:left;padding-top:4px;">
                         <apex:image url="{!$Label.axolt__CompanyLogo}" alt="Company Logo" width="150" height="45" style="display:block;border:0;"/>
                     </td>
 
                     <!-- From / company block -->
-                    <td width="33%" valign="top" style="vertical-align:top;font-size:13px;line-height:20px;color:#374151;padding-right:12px;word-wrap:break-word;">
+                    <td width="33%" valign="top" style="vertical-align:top;text-align:left;font-size:13px;line-height:20px;color:#374151;padding-right:12px;word-wrap:break-word;">
                         <div style="font-size:15px;font-weight:bold;color:#111827;line-height:22px;">
                             <apex:outputText value="{!RelatedTo.Axolt__From_Address__r.Axolt__Customer__r.Name}" />
                         </div>
@@ -58,14 +58,14 @@ Axolt Pvt Ltd.
                         <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top:14px;">
                             <!-- CHANGE (b): Sales Order number; falls back to the Logistic name when no Sales Order is linked -->
                             <tr>
-                                <td style="font-size:11px;font-weight:bold;letter-spacing:0.6px;color:#6B7280;text-transform:uppercase;padding:4px 0;white-space:nowrap;">Order #</td>
+                                <td style="font-size:11px;font-weight:bold;letter-spacing:0.6px;color:#6B7280;text-transform:uppercase;padding:4px 0;white-space:nowrap;text-align:left;">Order #</td>
                                 <td align="right" style="font-size:14px;font-weight:bold;color:#111827;padding:4px 0;text-align:right;">
                                     <apex:outputText value="{!IF(ISBLANK(RelatedTo.Axolt__Order_S__c), RelatedTo.Name, RelatedTo.Axolt__Order_S__r.OrderNumber)}" />
                                 </td>
                             </tr>
                             <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(RelatedTo.Axolt__Order_S__c))}">
                             <tr>
-                                <td style="font-size:11px;font-weight:bold;letter-spacing:0.6px;color:#6B7280;text-transform:uppercase;padding:4px 0;white-space:nowrap;">Picking #</td>
+                                <td style="font-size:11px;font-weight:bold;letter-spacing:0.6px;color:#6B7280;text-transform:uppercase;padding:4px 0;white-space:nowrap;text-align:left;">Picking #</td>
                                 <td align="right" style="font-size:14px;font-weight:bold;color:#111827;padding:4px 0;text-align:right;">
                                     <apex:outputText value="{!RelatedTo.Name}" />
                                 </td>
@@ -73,7 +73,7 @@ Axolt Pvt Ltd.
                             </apex:outputPanel>
                             <!-- CHANGE (c): date the Logistic was created -->
                             <tr>
-                                <td style="font-size:11px;font-weight:bold;letter-spacing:0.6px;color:#6B7280;text-transform:uppercase;padding:4px 0;white-space:nowrap;">Date</td>
+                                <td style="font-size:11px;font-weight:bold;letter-spacing:0.6px;color:#6B7280;text-transform:uppercase;padding:4px 0;white-space:nowrap;text-align:left;">Date</td>
                                 <td align="right" style="font-size:14px;font-weight:bold;color:#111827;padding:4px 0;text-align:right;">
                                     <apex:outputText value="{0,date,MMM d, yyyy}">
                                         <apex:param value="{!RelatedTo.CreatedDate}" />
@@ -101,14 +101,14 @@ Axolt Pvt Ltd.
         <td style="padding:24px 32px 0 32px;">
             <table width="100%" border="0" cellspacing="0" cellpadding="0" style="table-layout:fixed;">
                 <tr>
-                    <td width="50%" valign="top" style="vertical-align:top;padding-right:16px;font-size:14px;line-height:22px;color:#374151;word-wrap:break-word;">
+                    <td width="50%" valign="top" style="vertical-align:top;text-align:left;padding-right:16px;font-size:14px;line-height:22px;color:#374151;word-wrap:break-word;">
                         <div style="font-size:12px;font-weight:bold;letter-spacing:0.6px;color:#6B7280;text-transform:uppercase;padding-bottom:8px;">Customer</div>
                         <div style="font-size:15px;font-weight:bold;color:#111827;">
                             <apex:outputText value="{!RelatedTo.Account__r.Name}" />
                         </div>
                     </td>
 
-                    <td width="50%" valign="top" style="vertical-align:top;padding-left:16px;font-size:14px;line-height:22px;color:#374151;word-wrap:break-word;">
+                    <td width="50%" valign="top" style="vertical-align:top;text-align:left;padding-left:16px;font-size:14px;line-height:22px;color:#374151;word-wrap:break-word;">
                         <div style="font-size:12px;font-weight:bold;letter-spacing:0.6px;color:#6B7280;text-transform:uppercase;padding-bottom:8px;">Ship To</div>
 
                         <!-- CHANGE (d): contact first, then company name, then address (Address record Name not printed) -->
@@ -151,14 +151,11 @@ Axolt Pvt Ltd.
                     <!-- ================= KIT HEADER ================= -->
                     <apex:outputPanel layout="none" rendered="{!AND(NOT(ISBLANK(item.Axolt__BOM__c)), prevBOM != item.Axolt__BOM__c)}">
                     <tr style="page-break-inside:avoid;break-inside:avoid;">
-                        <td valign="top" style="font-size:13px;font-weight:bold;color:#111827;padding:12px 10px;border-bottom:1px solid #E5E7EB;vertical-align:top;word-wrap:break-word;">
-                            <apex:outputText value="{!LEFT(item.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit, 12)}" />
-                            <apex:outputText value="<br/>{!MID(item.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit, 13, 12)}" escape="false" rendered="{!LEN(item.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit) > 12}" />
-                            <apex:outputText value="<br/>{!MID(item.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit, 25, 12)}" escape="false" rendered="{!LEN(item.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit) > 24}" />
-                            <apex:outputText value="<br/>{!MID(item.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit, 37, 12)}" escape="false" rendered="{!LEN(item.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit) > 36}" />
-                            <apex:outputText value="<br/>{!MID(item.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit, 49, 12)}" escape="false" rendered="{!LEN(item.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit) > 48}" />
+                        <td valign="top" style="font-size:13px;font-weight:bold;color:#111827;padding:12px 10px;border-bottom:1px solid #E5E7EB;vertical-align:top;text-align:left;word-wrap:break-word;">
+                            <!-- SKU chunks kept on one line: whitespace before <br/> causes blank lines in the PDF renderer -->
+                            <apex:outputText value="{!LEFT(item.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit, 12)}" /><apex:outputText value="<br/>{!MID(item.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit, 13, 12)}" escape="false" rendered="{!LEN(item.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit) > 12}" /><apex:outputText value="<br/>{!MID(item.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit, 25, 12)}" escape="false" rendered="{!LEN(item.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit) > 24}" /><apex:outputText value="<br/>{!MID(item.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit, 37, 12)}" escape="false" rendered="{!LEN(item.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit) > 36}" /><apex:outputText value="<br/>{!MID(item.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit, 49, 12)}" escape="false" rendered="{!LEN(item.Axolt__BOM__r.Axolt__Product__r.StockKeepingUnit) > 48}" />
                         </td>
-                        <td valign="top" style="font-size:13px;font-weight:bold;color:#111827;padding:12px 10px;border-bottom:1px solid #E5E7EB;vertical-align:top;word-wrap:break-word;">
+                        <td valign="top" style="font-size:13px;font-weight:bold;color:#111827;padding:12px 10px;border-bottom:1px solid #E5E7EB;vertical-align:top;text-align:left;word-wrap:break-word;">
                             <apex:variable var="slNo" value="{!slNo + 1}" />
                             <apex:outputText value="{!slNo}. " />
                             <apex:outputText value="{!LEFT(item.Axolt__BOM__r.Axolt__Product__r.Name, 30)}" />
@@ -166,7 +163,7 @@ Axolt Pvt Ltd.
                             <apex:outputText value="<br/>{!MID(item.Axolt__BOM__r.Axolt__Product__r.Name, 61, 30)}" escape="false" rendered="{!LEN(item.Axolt__BOM__r.Axolt__Product__r.Name) > 60}" />
                             <apex:outputText value="<br/>{!MID(item.Axolt__BOM__r.Axolt__Product__r.Name, 91, 30)}" escape="false" rendered="{!LEN(item.Axolt__BOM__r.Axolt__Product__r.Name) > 90}" />
                         </td>
-                        <td valign="top" style="font-size:13px;font-weight:bold;color:#111827;padding:12px 10px;border-bottom:1px solid #E5E7EB;vertical-align:top;word-wrap:break-word;">
+                        <td valign="top" style="font-size:13px;font-weight:bold;color:#111827;padding:12px 10px;border-bottom:1px solid #E5E7EB;vertical-align:top;text-align:left;word-wrap:break-word;">
                             {!RelatedTo.Axolt__Distribution_Channel__r.Name}
                         </td>
                         <td valign="top" align="right" style="font-size:13px;font-weight:bold;color:#111827;padding:12px 10px;border-bottom:1px solid #E5E7EB;vertical-align:top;text-align:right;">
@@ -198,21 +195,17 @@ Axolt Pvt Ltd.
                     <!-- ================= KIT COMPONENT (BOM line) ================= -->
                     <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(item.Axolt__BOM__c))}">
                     <tr style="page-break-inside:avoid;break-inside:avoid;">
-                        <td valign="top" style="font-size:12px;color:#6B7280;padding:10px 10px;border-bottom:1px solid #F0F1F3;vertical-align:top;word-wrap:break-word;">
-                            <apex:outputText value="{!LEFT(item.Axolt__Product__r.StockKeepingUnit, 12)}" />
-                            <apex:outputText value="<br/>{!MID(item.Axolt__Product__r.StockKeepingUnit, 13, 12)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.StockKeepingUnit) > 12}" />
-                            <apex:outputText value="<br/>{!MID(item.Axolt__Product__r.StockKeepingUnit, 25, 12)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.StockKeepingUnit) > 24}" />
-                            <apex:outputText value="<br/>{!MID(item.Axolt__Product__r.StockKeepingUnit, 37, 12)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.StockKeepingUnit) > 36}" />
-                            <apex:outputText value="<br/>{!MID(item.Axolt__Product__r.StockKeepingUnit, 49, 12)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.StockKeepingUnit) > 48}" />
+                        <td valign="top" style="font-size:12px;color:#6B7280;padding:10px 10px;border-bottom:1px solid #F0F1F3;vertical-align:top;text-align:left;word-wrap:break-word;">
+                            <apex:outputText value="{!LEFT(item.Axolt__Product__r.StockKeepingUnit, 12)}" /><apex:outputText value="<br/>{!MID(item.Axolt__Product__r.StockKeepingUnit, 13, 12)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.StockKeepingUnit) > 12}" /><apex:outputText value="<br/>{!MID(item.Axolt__Product__r.StockKeepingUnit, 25, 12)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.StockKeepingUnit) > 24}" /><apex:outputText value="<br/>{!MID(item.Axolt__Product__r.StockKeepingUnit, 37, 12)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.StockKeepingUnit) > 36}" /><apex:outputText value="<br/>{!MID(item.Axolt__Product__r.StockKeepingUnit, 49, 12)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.StockKeepingUnit) > 48}" />
                         </td>
-                        <td valign="top" style="font-size:12px;color:#6B7280;padding:10px 10px 10px 26px;border-bottom:1px solid #F0F1F3;vertical-align:top;word-wrap:break-word;">
+                        <td valign="top" style="font-size:12px;color:#6B7280;padding:10px 10px 10px 26px;border-bottom:1px solid #F0F1F3;vertical-align:top;text-align:left;word-wrap:break-word;">
                             <span style="color:#D7192D;margin-right:6px;">&#8226;</span>
                             <apex:outputText value="{!LEFT(item.Axolt__Product__r.Name, 20)}" />
                             <apex:outputText value="<br/>{!MID(item.Axolt__Product__r.Name, 21, 20)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.Name) > 20}" />
                             <apex:outputText value="<br/>{!MID(item.Axolt__Product__r.Name, 41, 20)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.Name) > 40}" />
                             <apex:outputText value="<br/>{!MID(item.Axolt__Product__r.Name, 61, 20)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.Name) > 60}" />
                         </td>
-                        <td valign="top" style="font-size:12px;color:#6B7280;padding:10px 10px;border-bottom:1px solid #F0F1F3;vertical-align:top;word-wrap:break-word;">
+                        <td valign="top" style="font-size:12px;color:#6B7280;padding:10px 10px;border-bottom:1px solid #F0F1F3;vertical-align:top;text-align:left;word-wrap:break-word;">
                             {!RelatedTo.Axolt__Distribution_Channel__r.Name}
                         </td>
                         <td valign="top" align="right" style="font-size:12px;color:#6B7280;padding:10px 10px;border-bottom:1px solid #F0F1F3;vertical-align:top;text-align:right;">
@@ -231,14 +224,10 @@ Axolt Pvt Ltd.
                     <!-- ================= NON-BOM ================= -->
                     <apex:outputPanel layout="none" rendered="{!ISBLANK(item.Axolt__BOM__c)}">
                     <tr style="page-break-inside:avoid;break-inside:avoid;">
-                        <td valign="top" style="font-size:13px;color:#111827;padding:12px 10px;border-bottom:1px solid #E5E7EB;vertical-align:top;word-wrap:break-word;">
-                            <apex:outputText value="{!LEFT(item.Axolt__Product__r.StockKeepingUnit, 12)}" />
-                            <apex:outputText value="<br/>{!MID(item.Axolt__Product__r.StockKeepingUnit, 13, 12)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.StockKeepingUnit) > 12}" />
-                            <apex:outputText value="<br/>{!MID(item.Axolt__Product__r.StockKeepingUnit, 25, 12)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.StockKeepingUnit) > 24}" />
-                            <apex:outputText value="<br/>{!MID(item.Axolt__Product__r.StockKeepingUnit, 37, 12)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.StockKeepingUnit) > 36}" />
-                            <apex:outputText value="<br/>{!MID(item.Axolt__Product__r.StockKeepingUnit, 49, 12)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.StockKeepingUnit) > 48}" />
+                        <td valign="top" style="font-size:13px;color:#111827;padding:12px 10px;border-bottom:1px solid #E5E7EB;vertical-align:top;text-align:left;word-wrap:break-word;">
+                            <apex:outputText value="{!LEFT(item.Axolt__Product__r.StockKeepingUnit, 12)}" /><apex:outputText value="<br/>{!MID(item.Axolt__Product__r.StockKeepingUnit, 13, 12)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.StockKeepingUnit) > 12}" /><apex:outputText value="<br/>{!MID(item.Axolt__Product__r.StockKeepingUnit, 25, 12)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.StockKeepingUnit) > 24}" /><apex:outputText value="<br/>{!MID(item.Axolt__Product__r.StockKeepingUnit, 37, 12)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.StockKeepingUnit) > 36}" /><apex:outputText value="<br/>{!MID(item.Axolt__Product__r.StockKeepingUnit, 49, 12)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.StockKeepingUnit) > 48}" />
                         </td>
-                        <td valign="top" style="font-size:13px;color:#111827;padding:12px 10px;border-bottom:1px solid #E5E7EB;vertical-align:top;word-wrap:break-word;">
+                        <td valign="top" style="font-size:13px;color:#111827;padding:12px 10px;border-bottom:1px solid #E5E7EB;vertical-align:top;text-align:left;word-wrap:break-word;">
                             <apex:variable var="slNo" value="{!slNo + 1}" />
                             <apex:outputText value="{!slNo}. " />
                             <apex:outputText value="{!LEFT(item.Axolt__Product__r.Name, 20)}" />
@@ -246,7 +235,7 @@ Axolt Pvt Ltd.
                             <apex:outputText value="<br/>{!MID(item.Axolt__Product__r.Name, 41, 20)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.Name) > 40}" />
                             <apex:outputText value="<br/>{!MID(item.Axolt__Product__r.Name, 61, 20)}" escape="false" rendered="{!LEN(item.Axolt__Product__r.Name) > 60}" />
                         </td>
-                        <td valign="top" style="font-size:13px;color:#111827;padding:12px 10px;border-bottom:1px solid #E5E7EB;vertical-align:top;word-wrap:break-word;">
+                        <td valign="top" style="font-size:13px;color:#111827;padding:12px 10px;border-bottom:1px solid #E5E7EB;vertical-align:top;text-align:left;word-wrap:break-word;">
                             {!RelatedTo.Axolt__Distribution_Channel__r.Name}
                         </td>
                         <td valign="top" align="right" style="font-size:13px;color:#111827;padding:12px 10px;border-bottom:1px solid #E5E7EB;vertical-align:top;text-align:right;">
@@ -292,7 +281,7 @@ Axolt Pvt Ltd.
 
                         <table width="100%" border="0" cellspacing="0" cellpadding="0">
                             <tr>
-                                <td style="font-size:15px;color:#374151;padding:6px 0;">Line Items</td>
+                                <td style="font-size:15px;color:#374151;padding:6px 0;text-align:left;">Line Items</td>
                                 <td align="right" style="font-size:15px;color:#111827;padding:6px 0;text-align:right;">
                                     <apex:outputText value="{!slNo}" />
                                 </td>
@@ -305,7 +294,7 @@ Axolt Pvt Ltd.
                                 </td>
                             </tr-->
                             <tr>
-                                <td style="font-size:16px;font-weight:bold;color:#111827;padding:16px 0 4px 0;text-transform:uppercase;">Total Quantity</td>
+                                <td style="font-size:16px;font-weight:bold;color:#111827;padding:16px 0 4px 0;text-transform:uppercase;text-align:left;">Total Quantity</td>
                                 <td align="right" style="font-size:20px;font-weight:bold;color:#D7192D;padding:16px 0 4px 0;text-align:right;">
                                     <apex:outputText value="{0,number,0.0}">
                                         <apex:param value="{!totalQty}" />
